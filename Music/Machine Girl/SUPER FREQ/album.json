@@ -1,0 +1,32 @@
+{
+  "kind": "album",
+  "artist": "Machine Girl",
+  "title": "SUPER FREQ",
+  "type": "Single",
+  "year": "2024",
+  "id": "OLAK5uy_kmCw5ohcI63toUlfG9JTHi6AXnkNEt8qI",
+  "thumbnail": "https://yt3.googleusercontent.com/6E7PzTjHcqd1hXhFjV1f8rD9joYZhrq-PKJhJlYEqyiIK-jnjCPtdPTHOMU24ujkfvse1xgixa4QBXen=w544-h544-l90-rj",
+  "tracks": [
+    {
+      "kind": "track",
+      "title": "Black Glass",
+      "id": "6lKw8yaKlv8",
+      "views": "966K plays",
+      "thumbnail": "https://yt3.googleusercontent.com/6E7PzTjHcqd1hXhFjV1f8rD9joYZhrq-PKJhJlYEqyiIK-jnjCPtdPTHOMU24ujkfvse1xgixa4QBXen=w544-h544-l90-rj"
+    },
+    {
+      "kind": "track",
+      "title": "Dance in the Fire",
+      "id": "37nIpCH7TPw",
+      "views": "758K plays",
+      "thumbnail": "https://yt3.googleusercontent.com/6E7PzTjHcqd1hXhFjV1f8rD9joYZhrq-PKJhJlYEqyiIK-jnjCPtdPTHOMU24ujkfvse1xgixa4QBXen=w544-h544-l90-rj"
+    },
+    {
+      "kind": "track",
+      "title": "Big Time Freq",
+      "id": "_jgtHg8mIYk",
+      "views": "162K plays",
+      "thumbnail": "https://yt3.googleusercontent.com/6E7PzTjHcqd1hXhFjV1f8rD9joYZhrq-PKJhJlYEqyiIK-jnjCPtdPTHOMU24ujkfvse1xgixa4QBXen=w544-h544-l90-rj"
+    }
+  ]
+}
