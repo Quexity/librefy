@@ -3,25 +3,9 @@ import json
 import re
 from pathlib import Path
 from ytmusicapi import YTMusic #just for getting info, faster than yt-dlp and wont get blocked by security
+import yt_dlp
 yt = YTMusic()
-
-
-#-#-#-# STUFF FOR RUNNING COMMANDS #-#-#-#
-
-def run(cmd):
-    proc = subprocess.Popen( #run at same time cause ytdlp is slow asf
-        cmd,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT, # get allat
-        text=True
-    )
-    out, junk = proc.communicate() # get allat but its the ending
-    return out.strip()
-
-musdir = f'{run(['pwd'])}/Music' #do i have to explain this
-
-
-
+musdir = Path.cwd() / 'Music'
 
 #-#-#-# STUFF THAT WILL BE CALLED FROM FRONTEND #-#-#-#
 
@@ -108,15 +92,27 @@ def save_album_info(release, folder):
     (folder / "album.json").write_text(text, encoding="utf-8")
 
 def get_mp3(url, folder): #this actually works for both playlists and single songs but i figured we wont need to distinguish them if theyre going into the folders anyways
-    out = run(['yt-dlp', '-x', '--audio-format', 'mp3', #make it audio
-        '-P', str(folder), #which dir to use as main for saving
-        '-o', '%(title)s.%(ext)s', #this is the weirdest way to do naming stuff ive ever seen but it works
-        '--download-archive', f'{musdir}/archive.txt',
-        '--print', 'after_move:filepath', #gimme the location so i can return it
-        '--no-simulate', #print stops download this fixes idk why the devs did that
-        url #finally the actual video URL
-        ])
-    return out
+    paths = [] #instead of scraping terminal output we can just get them
+
+    def got_path(d): #just a function to check if a process has finished to append the new filepath
+        if d["status"] == "finished" and d["postprocessor"] == "MoveFiles": # this is literally just the same as the thing that prints the path at the end but we just check that the process is finished first
+            paths.append(d["info_dict"]["filepath"])
+
+    opts = {
+        'format': 'bestaudio/best', #i probably dont need these comments now ive switched to the library cause they read what they mean anyways
+        'postprocessors': [{
+            'key': 'FFmpegExtractAudio', #this is what -x actually does
+            'preferredcodec': 'mp3', #make it mp3
+        }],
+        'paths': {'home': str(folder)}, #which dir to use as main for saving, same as -P
+        'outtmpl': '%(title)s.%(ext)s', #same naming stuff as before
+        'download_archive': f'{musdir}/archive.txt',
+        'quiet': True, #dont spam the terminal
+        'postprocessor_hooks': [got_path], #gives us the final location once everything is moved
+    }
+    with yt_dlp.YoutubeDL(opts) as ydl: #long ass line so i just split it
+        ydl.download([url]) #finally the actual video URL
+    return "\n".join(paths) #fancy newline
 
 def download(release, track=None):
     folder= release_dir(release["artist"], release["title"])
