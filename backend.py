@@ -65,6 +65,7 @@ def get_releases(browse_id):
             # FOR SONGS
             tracks.append({
                 "kind": "track",
+                "artist": info["name"],
                 "title": t["title"],
                 "id": t["videoId"],
                 "views": t.get("views"), #this api sucks for organisation
