@@ -1,0 +1,8 @@
+frontend GUI (all platforms): import flet as ft
+online API: from ytmusicapi import YTMusic
+            [ yt = YTMusic() ] you gotta do it funky way
+offline API: import sqlite3 as sq
+downloads: import yt_dlp as yd
+ffmpeg (file conversions): import subprocess, imageio_ffmpeg (just so its prepackaged)
+                                             [ ffmpeg = imageio_ffmpeg.get_ffmpeg_exe() ] and then never used again
+pathing (for any OS): import pathlib as path
